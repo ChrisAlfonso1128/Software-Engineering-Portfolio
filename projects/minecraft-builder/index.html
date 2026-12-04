@@ -1,1 +1,96 @@
-<!doctype html><html lang="en"><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1"><title>Minecraft Builder</title><style>body{font:16px system-ui;background:#101827;color:#eef2ff;max-width:900px;margin:auto;padding:24px}section{background:#1e293b;padding:20px;border-radius:14px;margin:16px 0}input,select,button,textarea{font:inherit;padding:10px;border-radius:8px;border:1px solid #64748b;margin:5px;max-width:95%}button{background:#99f6e4;color:#134e4a;cursor:pointer}label{display:block}canvas{max-width:100%;touch-action:none}small{color:#cbd5e1}</style><h1>Minecraft Builder</h1><section><label>Block<select id="block"><option value="#8b6945">Oak</option><option value="#777b82">Stone</option><option value="#38424c">Deepslate</option><option value="#689b45">Grass</option><option value="">Erase</option></select></label><button id="undo">Undo</button><button id="clear">Clear</button><button id="save">Export JSON</button><label>Import blueprint<input type="file" id="load" accept=".json"></label><p id="count"></p><canvas id="grid" width="640" height="640" aria-label="32 by 32 blueprint grid"></canvas></section><script>const $=id=>document.getElementById(id),c=$('grid'),ctx=c.getContext('2d'),N=32;let cells=Array(N*N).fill(''),history=[];const allowed=['','#8b6945','#777b82','#38424c','#689b45'];function draw(){ctx.fillStyle='#111827';ctx.fillRect(0,0,640,640);cells.forEach((v,i)=>{let x=i%N*20,y=Math.floor(i/N)*20;if(v){ctx.fillStyle=v;ctx.fillRect(x,y,20,20)}ctx.strokeStyle='#475569';ctx.strokeRect(x,y,20,20)});$('count').textContent=cells.filter(Boolean).length+' blocks'}function snapshot(){history.push(cells.slice());if(history.length>100)history.shift()}c.addEventListener('pointerdown',e=>{let r=c.getBoundingClientRect(),x=Math.floor((e.clientX-r.left)/r.width*N),y=Math.floor((e.clientY-r.top)/r.height*N);if(x<0||x>=N||y<0||y>=N)return;snapshot();cells[y*N+x]=$('block').value;draw()});$('undo').onclick=()=>{if(history.length)cells=history.pop();draw()};$('clear').onclick=()=>{snapshot();cells.fill('');draw()};$('save').onclick=()=>{let u=URL.createObjectURL(new Blob([JSON.stringify({size:N,cells})],{type:'application/json'})),a=document.createElement('a');a.href=u;a.download='blueprint.json';a.click();URL.revokeObjectURL(u)};$('load').onchange=async()=>{try{let f=$('load').files[0];if(!f||f.size>100000)return;let d=JSON.parse(await f.text());if(d.size!==N||!Array.isArray(d.cells)||d.cells.length!==N*N||!d.cells.every(v=>allowed.includes(v)))throw Error();snapshot();cells=d.cells;draw()}catch{alert('Invalid blueprint')}};draw();</script></html>
+<!doctype html>
+<html lang="en">
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<title>Minecraft Builder</title>
+<style>
+body {
+  font:16px system-ui;
+  background:#101827;
+  color:#eef2ff;
+  max-width:900px;
+  margin:auto;
+  padding:24px}
+section {
+  background:#1e293b;
+  padding:20px;
+  border-radius:14px;
+  margin:16px 0}
+input,select,button,textarea {
+  font:inherit;
+  padding:10px;
+  border-radius:8px;
+  border:1px solid #64748b;
+  margin:5px;
+  max-width:95%}
+button {
+  background:#99f6e4;
+  color:#134e4a;
+  cursor:pointer}
+label {
+  display:block}
+canvas {
+  max-width:100%;
+  touch-action:none}
+small {
+  color:#cbd5e1}
+
+</style>
+<h1>Minecraft Builder</h1>
+<section>
+<label>Block<select id="block">
+<option value="#8b6945">Oak</option>
+<option value="#777b82">Stone</option>
+<option value="#38424c">Deepslate</option>
+<option value="#689b45">Grass</option>
+<option value="">Erase</option>
+</select>
+</label>
+<button id="undo">Undo</button>
+<button id="clear">Clear</button>
+<button id="save">Export JSON</button>
+<label>Import blueprint<input type="file" id="load" accept=".json">
+</label>
+<p id="count">
+</p>
+<canvas id="grid" width="640" height="640" aria-label="32 by 32 blueprint grid">
+</canvas>
+</section>
+<script>
+const $=id=>document.getElementById(id),c=$('grid'),ctx=c.getContext('2d'),N=32;
+let cells=Array(N*N).fill(''),history=[];
+const allowed=['','#8b6945','#777b82','#38424c','#689b45'];
+function draw(){ctx.fillStyle='#111827';
+ctx.fillRect(0,0,640,640);
+cells.forEach((v,i)=>{let x=i%N*20,y=Math.floor(i/N)*20;
+if(v){ctx.fillStyle=v;
+ctx.fillRect(x,y,20,20)}ctx.strokeStyle='#475569';
+ctx.strokeRect(x,y,20,20)});
+$('count').textContent=cells.filter(Boolean).length+' blocks'}
+function snapshot(){history.push(cells.slice());
+if(history.length>100)history.shift()}
+c.addEventListener('pointerdown',e=>{let r=c.getBoundingClientRect(),x=Math.floor((e.clientX-r.left)/r.width*N),y=Math.floor((e.clientY-r.top)/r.height*N);
+if(x<0||x>=N||y<0||y>=N)return;
+snapshot();
+cells[y*N+x]=$('block').value;
+draw()});
+$('undo').onclick=()=>{if(history.length)cells=history.pop();
+draw()};
+$('clear').onclick=()=>{snapshot();
+cells.fill('');
+draw()};
+$('save').onclick=()=>{let u=URL.createObjectURL(new Blob([JSON.stringify({size:N,cells})],{type:'application/json'})),a=document.createElement('a');
+a.href=u;
+a.download='blueprint.json';
+a.click();
+URL.revokeObjectURL(u)};
+$('load').onchange=async()=>{try{let f=$('load').files[0];
+if(!f||f.size>100000)return;
+let d=JSON.parse(await f.text());
+if(d.size!==N||!Array.isArray(d.cells)||d.cells.length!==N*N||!d.cells.every(v=>allowed.includes(v)))throw Error();
+snapshot();
+cells=d.cells;
+draw()}catch{alert('Invalid blueprint')}};
+draw();
+</script>
+</html>

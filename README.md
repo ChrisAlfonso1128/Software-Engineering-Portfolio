@@ -22,14 +22,23 @@ The following projects have source code published in my existing GitHub reposito
 
 Explore the existing code for [Habits](https://github.com/ChrisAlfonso1128/grpsite.io/tree/main/apps/habits), [Ironclad](https://github.com/ChrisAlfonso1128/grpsite.io/tree/main/apps/ironclad), [Oracle](https://github.com/ChrisAlfonso1128/grpsite.io/tree/main/apps/oracle) and the other applications in the [project hub repository](https://github.com/ChrisAlfonso1128/grpsite.io).
 
+## Reconstructed applications — source included
+
+These independent prototypes are not exports of the original hosted apps.
+
+| Project | Source | Current scope |
+| --- | --- | --- |
+| FastFit | [Source](projects/fastfit/) | Local calorie planner, food log and hydration |
+| Complaint Desk | [Source](projects/complaint-desk/) | Local ticket management |
+| Minecraft Builder | [Source](projects/minecraft-builder/) | 2D blueprint editor |
+
+Browser testing is pending. AI integrations, shared backend services and 3D features are not included in these prototypes.
+
 ## Other web apps under preparation
 
 These projects were developed or prototyped separately. Their exportable source code has **not yet been added** to this repository:
 
-- FastFit — fitness and nutrition web application
-- Complaint Desk — feedback and issue management
 - Playtest HQ — playtesting and feedback workflows
-- Minecraft Builder — interactive Minecraft building/planning tool
 - Campus Hearts — branching narrative game
 - Griddle & Grimoire — idle diner simulation
 

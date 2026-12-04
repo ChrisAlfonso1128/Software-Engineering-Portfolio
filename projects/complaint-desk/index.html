@@ -1,1 +1,79 @@
-<!doctype html><html lang="en"><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1"><title>Complaint Desk</title><style>body{font:16px system-ui;background:#101827;color:#eef2ff;max-width:900px;margin:auto;padding:24px}section{background:#1e293b;padding:20px;border-radius:14px;margin:16px 0}input,select,button,textarea{font:inherit;padding:10px;border-radius:8px;border:1px solid #64748b;margin:5px;max-width:95%}button{background:#99f6e4;color:#134e4a;cursor:pointer}label{display:block}canvas{max-width:100%;touch-action:none}small{color:#cbd5e1}</style><h1>Complaint Desk</h1><section><form id="ticket"><input id="subject" placeholder="Subject" required maxlength="100"><textarea id="detail" placeholder="Describe the issue" required maxlength="2000"></textarea><button>Submit ticket</button></form></section><section><label>Filter<select id="filter"><option>All</option><option>Pending</option><option>Approved</option><option>Rejected</option></select></label><div id="list"></div></section><small>Local prototype: no shared database or authentication.</small><script>const $=id=>document.getElementById(id);let tickets=JSON.parse(localStorage.getItem('desk-tickets')||'[]');function render(){localStorage.setItem('desk-tickets',JSON.stringify(tickets));$('list').replaceChildren();for(const t of tickets.filter(t=>$('filter').value==='All'||t.status===$('filter').value)){let box=document.createElement('section'),h=document.createElement('h3'),p=document.createElement('p');h.textContent=t.subject+' — '+t.status;p.textContent=t.detail;box.append(h,p);for(const status of ['Approved','Rejected','Delete']){let b=document.createElement('button');b.textContent=status;b.onclick=()=>{if(status==='Delete'){if(!confirm('Delete ticket?'))return;tickets=tickets.filter(x=>x.id!==t.id)}else t.status=status;render()};box.append(b)}$('list').append(box)}}$('ticket').onsubmit=e=>{e.preventDefault();tickets.push({id:crypto.randomUUID(),subject:$('subject').value,detail:$('detail').value,status:'Pending'});e.target.reset();render()};$('filter').onchange=render;render();</script></html>
+<!doctype html>
+<html lang="en">
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<title>Complaint Desk</title>
+<style>
+body {
+  font:16px system-ui;
+  background:#101827;
+  color:#eef2ff;
+  max-width:900px;
+  margin:auto;
+  padding:24px}
+section {
+  background:#1e293b;
+  padding:20px;
+  border-radius:14px;
+  margin:16px 0}
+input,select,button,textarea {
+  font:inherit;
+  padding:10px;
+  border-radius:8px;
+  border:1px solid #64748b;
+  margin:5px;
+  max-width:95%}
+button {
+  background:#99f6e4;
+  color:#134e4a;
+  cursor:pointer}
+label {
+  display:block}
+canvas {
+  max-width:100%;
+  touch-action:none}
+small {
+  color:#cbd5e1}
+
+</style>
+<h1>Complaint Desk</h1>
+<section>
+<form id="ticket">
+<input id="subject" placeholder="Subject" required maxlength="100">
+<textarea id="detail" placeholder="Describe the issue" required maxlength="2000">
+</textarea>
+<button>Submit ticket</button>
+</form>
+</section>
+<section>
+<label>Filter<select id="filter">
+<option>All</option>
+<option>Pending</option>
+<option>Approved</option>
+<option>Rejected</option>
+</select>
+</label>
+<div id="list">
+</div>
+</section><small>Local prototype: no shared database or authentication.</small>
+<script>
+const $=id=>document.getElementById(id);
+let tickets=JSON.parse(localStorage.getItem('desk-tickets')||'[]');
+function render(){localStorage.setItem('desk-tickets',JSON.stringify(tickets));
+$('list').replaceChildren();for(const t of tickets.filter(t=>$('filter').value==='All'||t.status===$('filter').value)){let box=document.createElement('section'),h=document.createElement('h3'),p=document.createElement('p');h.textContent=t.subject+' — '+t.status;
+p.textContent=t.detail;
+box.append(h,p);for(const status of ['Approved','Rejected','Delete']){let b=document.createElement('button');
+b.textContent=status;
+b.onclick=()=>{if(status==='Delete'){if(!confirm('Delete ticket?'))return;
+tickets=tickets.filter(x=>x.id!==t.id)}else t.status=status;
+render()};
+box.append(b)}
+$('list').append(box)}}
+$('ticket').onsubmit=e=>{e.preventDefault();
+tickets.push({id:crypto.randomUUID(),subject:$('subject').value,detail:$('detail').value,status:'Pending'});
+e.target.reset();
+render()};
+$('filter').onchange=render;
+render();
+</script>
+</html>

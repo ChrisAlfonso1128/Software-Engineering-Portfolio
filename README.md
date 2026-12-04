@@ -4,6 +4,18 @@ Computer Science student at Florida International University building web applic
 
 **[Live project hub](https://chrisalfonso1128.github.io/grpsite.io/)** · **[GitHub profile](https://github.com/ChrisAlfonso1128)**
 
+## Original hosted applications — live demos
+
+These links point to the original hosted applications, not the reconstructed source samples below. Availability and sign-in requirements have not been independently verified.
+
+| Application | Description | Original demo |
+| --- | --- | --- |
+| **Rhythm (FastFit)** | Fasting, nutrition, hydration and fitness tracking | [Launch Rhythm](https://rhythm-checkin.chrisalfonso1238.chatgpt.site/) |
+| **Complaint Desk** | Tester feedback and issue submission | [Open tester form](https://alfonso-complaint-desk.chrisalfonso1238.chatgpt.site/submit) |
+| **Playtest HQ** | Playtesting and feedback workflows | [Open Playtest HQ](https://alfonso-complaint-desk.chrisalfonso1238.chatgpt.site/playtest) |
+
+Private dashboards and private game deployments are intentionally excluded until public-safe demos are available. Additional original demo URLs are pending confirmation.
+
 ## Featured applications — source available
 
 The following projects have source code published in my existing GitHub repositories. This portfolio links to the original code to preserve project history.

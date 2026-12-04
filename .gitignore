@@ -1,0 +1,33 @@
+# Local secrets and credentials
+.env
+.env.*
+!.env.example
+*.pem
+*.key
+secrets.json
+credentials.json
+service-account*.json
+
+# Dependencies and build artifacts
+node_modules/
+dist/
+build/
+coverage/
+.next/
+.nuxt/
+.venv/
+venv/
+__pycache__/
+*.py[cod]
+
+# System and editor files
+.DS_Store
+Thumbs.db
+.idea/
+.vscode/
+
+# Personal user data and runtime databases
+*.sqlite
+*.sqlite3
+*.db
+*.log
